@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Weekly Meal Planner</title>
+<style>
+body{font-family:Arial;background:#fdf2f8;padding:25px}
+main{max-width:550px;margin:auto;background:white;padding:25px;border-radius:12px}
+input,select,button{width:100%;padding:12px;margin:8px 0;box-sizing:border-box}
+button{background:#be185d;color:white;border:0;cursor:pointer}
+li{background:#fce7f3;padding:12px;margin:9px 0;border-radius:7px}
+</style>
+</head>
+<body>
+<main>
+<h1>Weekly Meal Planner</h1>
+<input id="meal" placeholder="Enter meal name">
+<select id="day">
+<option>Monday</option>
+<option>Tuesday</option>
+<option>Wednesday</option>
+<option>Thursday</option>
+<option>Friday</option>
+<option>Saturday</option>
+<option>Sunday</option>
+</select>
+<select id="type">
+<option>Breakfast</option>
+<option>Lunch</option>
+<option>Dinner</option>
+<option>Snack</option>
+</select>
+<button id="add">Add Meal</button>
+<h3 id="summary">Planned Meals: 0</h3>
+<h3>Weekly Meal Schedule</h3>
+<ul id="list"></ul>
+</main>
+<script>
+const meal=document.getElementById("meal");
+const day=document.getElementById("day");
+const type=document.getElementById("type");
+const list=document.getElementById("list");
+const summary=document.getElementById("summary");
+
+let meals=JSON.parse(localStorage.getItem("weeklyMealPlan")||"[]");
+
+function save(){
+localStorage.setItem("weeklyMealPlan",JSON.stringify(meals));
+render();
+}
+function render(){
+list.innerHTML="";
+
+const order=[
+"Monday","Tuesday","Wednesday","Thursday",
+"Friday","Saturday","Sunday"
+];
+
+meals.sort((a,b)=>order.indexOf(a.day)-order.indexOf(b.day));
+
+meals.forEach((item,index)=>{
+const li=document.createElement("li");
+const heading=document.createElement("strong");
+heading.textContent=item.day+" — "+item.type;
+const detail=document.createElement("p");
+detail.textContent=item.meal;
+
+const del=document.createElement("button");
+del.textContent="Remove";
+del.onclick=()=>{
+meals.splice(index,1);
+save();
+};
+
+li.append(heading,detail,del);
+list.append(li);
+});
+
+summary.textContent="Planned Meals: "+meals.length;
+}
+document.getElementById("add").onclick=()=>{
+const value=meal.value.trim();
+if(!value){
+alert("Enter a meal name.");
+return;
+}
+meals.push({
+meal:value,
+day:day.value,
+type:type.value
+});
+meal.value="";
+save();
+};
+render();
+</script>
+</main>
+</body>
+</html>
