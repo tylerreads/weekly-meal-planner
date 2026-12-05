@@ -12,3 +12,5 @@ A simple application for planning weekly meals.
 To help users organize weekly food plans.
 ## Usage
 Plan meals for each day of the week and organize your food schedule.
+## Project Goals
+Make weekly meal organization simple and practical.
