@@ -14,3 +14,6 @@ To help users organize weekly food plans.
 Plan meals for each day of the week and organize your food schedule.
 ## Project Goals
 Make weekly meal organization simple and practical.
+## Key Benefits
+- Organized weekly menus
+- Easier meal preparation
