@@ -17,3 +17,5 @@ Make weekly meal organization simple and practical.
 ## Key Benefits
 - Organized weekly menus
 - Easier meal preparation
+## Future Improvements
+- Add automatic grocery list generation.
