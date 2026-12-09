@@ -19,3 +19,5 @@ Make weekly meal organization simple and practical.
 - Easier meal preparation
 ## Future Improvements
 - Add automatic grocery list generation.
+## Usage Tips
+Prepare weekly menus before grocery shopping.
