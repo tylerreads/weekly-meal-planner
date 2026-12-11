@@ -21,3 +21,5 @@ Make weekly meal organization simple and practical.
 - Add automatic grocery list generation.
 ## Usage Tips
 Prepare weekly menus before grocery shopping.
+## Maintenance Notes
+Maintain consistent weekly meal organization.
